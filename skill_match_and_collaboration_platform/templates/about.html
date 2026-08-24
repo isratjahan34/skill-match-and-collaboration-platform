@@ -1,415 +1,174 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block content %}
-<div class="space-y-16 py-6">
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Add a custom config if you want to extend theme colors, otherwise standard classes work great -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            light: '#2575fc',
+            dark: '#6a11cb',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
     
     <!-- Hero Section -->
-    <div class="relative overflow-hidden rounded-3xl shadow-2xl py-20 px-6 text-center">
-        <!-- Background Gradient & Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-r from-purple-800/90 to-blue-600/90 z-10"></div>
-        <div 
-            class="absolute inset-0 bg-cover bg-center z-0" 
-            style="background-image: url('{% static 'background.jpg' %}');"
-        ></div>
+    <div class="relative overflow-hidden rounded-3xl shadow-2xl py-24 px-6 sm:px-12 text-center group">
+        <!-- Background Image & Gradient Overlay -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{% static 'background.jpg' %}');"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-dark/90 to-brand-light/90 mix-blend-multiply"></div>
         
         <!-- Hero Content -->
-        <div class="relative z-20 text-white max-w-3xl mx-auto space-y-4">
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
-                Welcome to <span class="text-amber-300">TalentDock</span>
+        <div class="relative z-10 flex flex-col items-center justify-center h-full">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 drop-shadow-md">
+                Welcome to <span class="text-yellow-400">TalentDock</span>
             </h1>
-            <p class="text-lg md:text-xl text-purple-100 font-light leading-relaxed">
+            <p class="mt-4 text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto font-light leading-relaxed mb-10">
                 Connect. Collaborate. Grow. Your journey to innovation and teamwork begins here.
             </p>
-            <div class="pt-2">
-                <a 
-                    href="#how-it-works" 
-                    class="inline-block bg-white text-gray-900 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                >
-                    Learn More
-                </a>
-            </div>
+            <a href="#how-it-works" class="inline-block bg-white text-brand-dark font-semibold text-lg py-4 px-10 rounded-full shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 ease-in-out">
+                Learn More
+            </a>
         </div>
     </div>
 
     <!-- Features Section -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
         <!-- Connect -->
-        <div class="bg-slate-50 border border-gray-100 p-8 rounded-3xl text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-            <div class="w-20 h-20 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <i class="fas fa-users text-4xl"></i>
+        <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-3 transition-all duration-300 border border-gray-100">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-100 mb-6">
+                <i class="bi bi-people-fill text-4xl text-blue-600"></i>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">Connect</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">Discover like-minded professionals and build meaningful collaborations.</p>
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Connect</h3>
+            <p class="text-gray-600 leading-relaxed">Discover like-minded professionals and build meaningful collaborations.</p>
         </div>
-
         <!-- Collaborate -->
-        <div class="bg-slate-50 border border-gray-100 p-8 rounded-3xl text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-            <div class="w-20 h-20 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <i class="fas fa-lightbulb text-4xl"></i>
+        <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-3 transition-all duration-300 border border-gray-100">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 mb-6">
+                <i class="bi bi-lightbulb-fill text-4xl text-green-600"></i>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">Collaborate</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">Work together to turn ideas into reality through effective teamwork.</p>
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Collaborate</h3>
+            <p class="text-gray-600 leading-relaxed">Work together to turn ideas into reality through effective teamwork.</p>
         </div>
-
         <!-- Grow -->
-        <div class="bg-slate-50 border border-gray-100 p-8 rounded-3xl text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-            <div class="w-20 h-20 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <i class="fas fa-chart-line text-4xl"></i>
+        <div class="bg-gray-50 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-3 transition-all duration-300 border border-gray-100">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-100 mb-6">
+                <i class="bi bi-graph-up-arrow text-4xl text-red-600"></i>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">Grow</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">Expand your knowledge, enhance your skills, and achieve your goals.</p>
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Grow</h3>
+            <p class="text-gray-600 leading-relaxed">Expand your knowledge, enhance your skills, and achieve your goals.</p>
         </div>
     </div>
 
     <!-- Our Mission Section -->
-    <div class="bg-gradient-to-r from-purple-700 to-blue-600 rounded-3xl py-16 px-6 sm:px-12 text-white shadow-xl text-center">
-        <div class="max-w-3xl mx-auto space-y-6">
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-wider uppercase">Our Mission</h2>
-            <p class="text-lg sm:text-xl text-purple-100 font-light leading-relaxed">
-                At TalentDock, we believe in the power of collaboration and the importance of shared expertise.
-                Together, we can bridge gaps in skills, promote innovation, and inspire creativity.
-            </p>
-            <div class="pt-4">
-                <a href="{% url 'signup' %}" class="inline-block bg-white text-purple-700 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-purple-50 hover:shadow-xl hover:scale-105 transition-all duration-300">
-                    Join Us
-                </a>
-            </div>
-        </div>
+    <div class="bg-gradient-to-r from-brand-dark to-brand-light rounded-3xl py-16 px-6 sm:px-12 text-center text-white shadow-2xl">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-wide mb-6">Our Mission</h2>
+        <p class="text-lg md:text-xl font-light leading-relaxed max-w-4xl mx-auto mb-10 opacity-90">
+            At TalentDock, we believe in the power of collaboration and the importance of shared expertise. 
+            Together, we can bridge gaps in skills, promote innovation, and inspire creativity.
+        </p>
+        <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-brand-dark font-semibold text-lg py-3 px-10 rounded-full transition-colors duration-300">
+            Join Us
+        </button>
     </div>
 
     <!-- How It Works Section -->
-    <section id="how-it-works" class="py-12 bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl px-6">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-2">How It Works</h2>
-            <p class="text-gray-500 text-lg">A simple process to turn ideas into reality</p>
+    <section id="how-it-works" class="bg-gradient-to-br from-gray-50 to-white rounded-3xl py-16 px-6 sm:px-12 border border-gray-100 shadow-sm">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+            <p class="text-xl text-gray-500">A simple process to turn ideas into reality</p>
         </div>
-        
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Step 1 -->
-            <div class="bg-white p-8 rounded-3xl text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100 group">
-                <div class="w-20 h-20 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                    <i class="fas fa-user-plus text-3xl"></i>
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 group">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+                    <i class="fas fa-user-plus text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
                 </div>
-                <h5 class="text-xl font-bold text-gray-900 mb-2">1. Sign Up</h5>
-                <p class="text-gray-500 text-sm">Create your profile and showcase your skills.</p>
+                <h5 class="text-xl font-bold text-gray-900 mb-3">1. Sign Up</h5>
+                <p class="text-gray-500">Create your profile and showcase your skills.</p>
             </div>
-
             <!-- Step 2 -->
-            <div class="bg-white p-8 rounded-3xl text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100 group">
-                <div class="w-20 h-20 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                    <i class="fas fa-search text-3xl"></i>
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 group">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+                    <i class="fas fa-search text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
                 </div>
-                <h5 class="text-xl font-bold text-gray-900 mb-2">2. Explore</h5>
-                <p class="text-gray-500 text-sm">Discover projects and collaborators that match your expertise.</p>
+                <h5 class="text-xl font-bold text-gray-900 mb-3">2. Explore</h5>
+                <p class="text-gray-500">Discover projects and collaborators that match your expertise.</p>
             </div>
-
             <!-- Step 3 -->
-            <div class="bg-white p-8 rounded-3xl text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100 group">
-                <div class="w-20 h-20 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                    <i class="fas fa-handshake text-3xl"></i>
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 group">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+                    <i class="fas fa-handshake text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
                 </div>
-                <h5 class="text-xl font-bold text-gray-900 mb-2">3. Connect</h5>
-                <p class="text-gray-500 text-sm">Engage and communicate seamlessly with your matches.</p>
+                <h5 class="text-xl font-bold text-gray-900 mb-3">3. Connect</h5>
+                <p class="text-gray-500">Engage and communicate seamlessly with your matches.</p>
             </div>
-
             <!-- Step 4 -->
-            <div class="bg-white p-8 rounded-3xl text-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100 group">
-                <div class="w-20 h-20 mx-auto rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
-                    <i class="fas fa-rocket text-3xl"></i>
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 group">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+                    <i class="fas fa-rocket text-3xl text-blue-600 group-hover:text-white transition-colors"></i>
                 </div>
-                <h5 class="text-xl font-bold text-gray-900 mb-2">4. Collaborate</h5>
-                <p class="text-gray-500 text-sm">Work together to bring ideas to life and achieve success.</p>
+                <h5 class="text-xl font-bold text-gray-900 mb-3">4. Collaborate</h5>
+                <p class="text-gray-500">Work together to bring ideas to life and achieve success.</p>
             </div>
         </div>
     </section>
 
     <!-- Meet Our Team Section -->
-    <section id="team_member" class="py-12 bg-gradient-to-br from-gray-50 to-white rounded-3xl px-6">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-2">Meet Our Team</h2>
-            <p class="text-gray-500 text-lg">The brilliant minds behind our success</p>
+    <section id="team_member" class="py-12">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Meet Our Team</h2>
+            <p class="text-xl text-gray-500">The brilliant minds behind our success</p>
         </div>
-
-        <!-- First Row (3 cards) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-8">
-            <!-- Tanbir Hasan -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
-                <img 
-                    src="{% static 'Tanbirbroo.jpg' %}" 
-                    class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-blue-600 shadow-md mb-4" 
-                    alt="Tanbir Hasan"
-                >
-                <h5 class="text-xl font-bold text-gray-900">Tanbir Hasan</h5>
-                <p class="text-gray-500 text-sm">Co-Founder & Lead Developer</p>
+        
+        <!-- Top Row (3 members) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300">
+                <img src="{% static 'nobody.jpeg' %}" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-blue-500 mb-6 shadow-md" alt="Tanbir Hasan">
+                <h5 class="text-xl font-bold text-gray-900">Nusrat Tasmin</h5>
+                <p class="text-gray-500 font-medium mt-1">Co-Founder & Lead Developer</p>
             </div>
-
-            <!-- Ashraful Islam -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
-                <img 
-                    src="{% static 'nosu.jpg' %}" 
-                    class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-emerald-500 shadow-md mb-4" 
-                    alt="Ashraful Islam"
-                >
-                <h5 class="text-xl font-bold text-gray-900">Ashraful Islam</h5>
-                <p class="text-gray-500 text-sm">CEO</p>
+            
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300">
+                <img src="{% static 'nayeem.jpeg' %}" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-green-500 mb-6 shadow-md" alt="Ashraful Islam">
+                <h5 class="text-xl font-bold text-gray-900">Nayeem</h5>
+                <p class="text-gray-500 font-medium mt-1">CEO</p>
             </div>
-
-            <!-- Arafat Kabir Abir -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
-                <img 
-                    src="{% static 'arafat.jpg' %}" 
-                    class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-sky-800 shadow-md mb-4" 
-                    alt="Arafat Kabir Abir"
-                >
-                <h5 class="text-xl font-bold text-gray-900">Arafat Kabir Abir</h5>
-                <p class="text-gray-500 text-sm">Marketing Head</p>
+            
+            <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-300">
+                <img src="{% static 'nusupic.jpeg' %}" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-indigo-900 mb-6 shadow-md" alt="Arafat Kabir Abir">
+                <h5 class="text-xl font-bold text-gray-900">Nusrat jahan</h5>
+                <p class="text-gray-500 font-medium mt-1">Marketing Head</p>
             </div>
         </div>
-
-        <!-- Second Row (2 cards centered) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center max-w-3xl mx-auto">
-            <!-- Bellal Kazi -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
-                <img 
-                    src="{% static 'kazii.jpg' %}" 
-                    class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-fuchsia-600 shadow-md mb-4" 
-                    alt="Bellal Kazi"
-                >
-                <h5 class="text-xl font-bold text-gray-900">Bellal Kazi</h5>
-                <p class="text-gray-500 text-sm">Community Manager</p>
-            </div>
-
-            <!-- Kamrul Hasan -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
-                <img 
-                    src="{% static 'kamrul.png' %}" 
-                    class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-cyan-500 shadow-md mb-4" 
-                    alt="Kamrul Hasan"
-                >
-                <h5 class="text-xl font-bold text-gray-900">Kamrul Hasan</h5>
-                <p class="text-gray-500 text-sm">Chief Technology Officer</p>
-            </div>
-        </div>
+        
+    
     </section>
 
     <!-- Call to Action -->
-    <div class="bg-gradient-to-r from-purple-700 to-blue-600 rounded-3xl py-16 px-6 text-center text-white shadow-xl space-y-4">
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Join the SkillConnect Community</h2>
-        <p class="text-lg text-purple-100 max-w-2xl mx-auto font-light leading-relaxed">
+    <div class="bg-gradient-to-r from-brand-dark to-brand-light rounded-3xl py-16 px-6 sm:px-12 text-center text-white shadow-2xl mb-12">
+        <h2 class="text-4xl font-bold tracking-wide mb-4">Join the SkillConnect Community</h2>
+        <p class="text-xl font-light opacity-90 max-w-2xl mx-auto mb-8">
             Start your journey today and unlock endless opportunities for collaboration and growth.
         </p>
+        
         {% if not user.is_authenticated %}
-        <div class="pt-2">
-            <a 
-                href="{% url 'signup' %}" 
-                class="inline-block bg-amber-400 text-gray-900 font-bold px-8 py-3 rounded-full shadow-lg hover:bg-amber-300 hover:shadow-xl hover:scale-105 transition-all duration-300"
-            >
-                Get Started
-            </a>
-        </div>
+        <a href="{% url 'signup' %}" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold text-lg py-4 px-10 rounded-full shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+            Get Started
+        </a>
         {% endif %}
     </div>
 
 </div>
 {% endblock %}
-{% comment %} {% extends "base.html" %}
-{% load static %}
-{% block content %}
-<div class="container py-5">
-    <!-- Hero Section -->
-    <div class="text-center py-5 rounded shadow" style="position: relative; overflow: hidden;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(106,17,203,0.8), rgba(37,117,252,0.8)), url('{% static 'background.jpg' %}') no-repeat center center/cover; z-index: 1;"></div>
-        <div style="position: relative; z-index: 2; color: white;">
-            <h1 class="display-3 fw-bold animate__animated animate__fadeInDown">Welcome to <span style="color: #ffe259;">TalentDock</span></h1>
-            <p class="lead mt-3 animate__animated animate__fadeInUp animate__delay-1s">
-                Connect. Collaborate. Grow. Your journey to innovation and teamwork begins here.
-            </p>
-            <a href="#how-it-works" class="btn btn-light btn-lg mt-3 shadow animate__animated animate__zoomIn animate__delay-2s">Learn More</a>
-        </div>
-    </div>
-
-    <!-- Features Section -->
-    <div class="row text-center py-5 ">
-        <div class="col-lg-4 mb-4">
-            <div class="p-4 rounded shadow-sm feature-card step-box p-4 rounded-3" style="background: #f8f9fa; transition: transform 0.3s, box-shadow 0.3s;">
-                <i class="bi bi-people-fill display-3 text-primary"></i>
-                <h3 class="mt-3 text-primary">Connect</h3>
-                <p>Discover like-minded professionals and build meaningful collaborations.</p>
-            </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-            <div class="p-4 rounded shadow-sm feature-card step-box p-4 rounded-3" style="background: #f8f9fa; transition: transform 0.3s, box-shadow 0.3s;">
-                <i class="bi bi-lightbulb-fill display-3 text-success"></i>
-                <h3 class="mt-3 text-success">Collaborate</h3>
-                <p>Work together to turn ideas into reality through effective teamwork.</p>
-            </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-            <div class="p-4 rounded shadow-sm feature-card step-box p-4 rounded-3" style="background: #f8f9fa; transition: transform 0.3s, box-shadow 0.3s;">
-                <i class="bi bi-graph-up-arrow display-3 text-danger"></i>
-                <h3 class="mt-3 text-danger">Grow</h3>
-                <p>Expand your knowledge, enhance your skills, and achieve your goals.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Our Mission Section -->
-<div class="py-5 rounded" style="background: linear-gradient(135deg, #6a11cb, #2575fc); color: #fff;">
-    <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold animate__animated animate__fadeIn" style="font-size: 3rem; letter-spacing: 2px;">Our Mission</h2>
-        </div>
-        <p class="lead text-center text-light animate__animated animate__fadeIn animate__delay-1s" style="font-size: 1.2rem; line-height: 1.8;">
-            At TalentDock, we believe in the power of collaboration and the importance of shared expertise.
-            Together, we can bridge gaps in skills, promote innovation, and inspire creativity.
-        </p>
-        <div class="text-center mt-5">
-            <button class="btn btn-lg btn-light animate__animated animate__bounceIn">Join Us</button>
-        </div>
-    </div>
-</div>
-
-
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="bg-light py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold display-4 text-primary">How It Works</h2>
-                <p class="text-muted fs-5">A simple process to turn ideas into reality</p>
-            </div>
-            <div class="row g-5">
-                <div class="col-md-3 text-center">
-                    <div class="step-box shadow-lg p-4 rounded-3 bg-white">
-                        <div class="icon-container mb-3">
-                            <i class="fas fa-user-plus fa-3x text-primary"></i>
-                        </div>
-                        <h5 class="fw-semibold">1. Sign Up</h5>
-                        <p class="text-muted">Create your profile and showcase your skills.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 text-center">
-                    <div class="step-box shadow-lg p-4 rounded-3 bg-white">
-                        <div class="icon-container mb-3">
-                            <i class="fas fa-search fa-3x text-primary"></i>
-                        </div>
-                        <h5 class="fw-semibold">2. Explore</h5>
-                        <p class="text-muted">Discover projects and collaborators that match your expertise.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 text-center">
-                    <div class="step-box shadow-lg p-4 rounded-3 bg-white">
-                        <div class="icon-container mb-3">
-                            <i class="fas fa-handshake fa-3x text-primary"></i>
-                        </div>
-                        <h5 class="fw-semibold">3. Connect</h5>
-                        <p class="text-muted">Engage and communicate seamlessly with your matches.</p>
-                    </div>
-                </div>
-                <div class="col-md-3 text-center">
-                    <div class="step-box shadow-lg p-4 rounded-3 bg-white">
-                        <div class="icon-container mb-3">
-                            <i class="fas fa-rocket fa-3x text-primary"></i>
-                        </div>
-                        <h5 class="fw-semibold">4. Collaborate</h5>
-                        <p class="text-muted">Work together to bring ideas to life and achieve success.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-      
-        <style>
-          #how-it-works {
-              background: linear-gradient(135deg, #f9f9f9, #ffffff);
-          }
-          .step-box {
-              transition: transform 0.3s ease, box-shadow 0.3s ease;
-          }
-          .step-box:hover {
-              transform: translateY(-10px);
-              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-          }
-          .icon-container {
-              display: inline-flex;
-              justify-content: center;
-              align-items: center;
-              width: 80px;
-              height: 80px;
-              border-radius: 50%;
-              background-color: #e3f2fd;
-          }
-        </style>
-      </section>
-      
-
-    <!-- Meet Our Team Section -->
-    <section id="team_member" class="py-5">
-        <div class="container">
-            <div class="text-center mb-4">
-                <h2 class="fw-bold display-4 text-primary">Meet Our Team</h2>
-                <p class="text-muted fs-5">The brilliant minds behind our success</p>
-            </div>
-            <div class="row g-5 text-center">
-                <div class="col-md-4">
-                    <div class="team-card shadow-lg p-4 rounded-3 bg-white" style="transition: transform 0.3s, box-shadow 0.3s;">
-                        <img src="{% static 'Tanbirbroo.jpg' %}" class="rounded-circle mb-3 shadow img-fluid" alt="Tanbir Hasan" style="width: 120px; height: 120px; object-fit: cover; border: 5px solid #007bff;">
-                        <h5 class="fw-bold">Tanbir Hasan</h5>
-                        <p class="text-muted">Co-Founder & Lead Developer</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-card shadow-lg p-4 rounded-3 bg-white" style="transition: transform 0.3s, box-shadow 0.3s;">
-                        <img src="{% static 'nosu.jpg' %}" class="rounded-circle mb-3 shadow img-fluid" alt="Ashraful Islam" style="width: 120px; height: 120px; object-fit: cover; border: 5px solid #28a745;">
-                        <h5 class="fw-bold">Ashraful Islam</h5>
-                        <p class="text-muted">CEO</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-card shadow-lg p-4 rounded-3 bg-white" style="transition: transform 0.3s, box-shadow 0.3s;">
-                        <img src="{% static 'arafat.jpg' %}" class="rounded-circle mb-3 shadow img-fluid" alt="Arafat Kabir Abir" style="width: 120px; height: 120px; object-fit: cover; border: 5px solid #063f6e;">
-                        <h5 class="fw-bold">Arafat Kabir Abir</h5>
-                        <p class="text-muted">Marketing Head</p>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-5 text-center mt-4 d-flex justify-content-evenly">
-                <div class="col-md-4">
-                    <div class="team-card shadow-lg p-4 rounded-3 bg-white" style="transition: transform 0.3s, box-shadow 0.3s;">
-                        <img src="{% static 'kazii.jpg' %}" class="rounded-circle mb-3 shadow img-fluid" alt="Bellal Kazi" style="width: 120px; height: 120px; object-fit: cover; border: 5px solid #cf23c7;">
-                        <h5 class="fw-bold">Bellal Kazi</h5>
-                        <p class="text-muted">Community Manager</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-card shadow-lg p-4 rounded-3 bg-white" style="transition: transform 0.3s, box-shadow 0.3s;">
-                        <img src="{% static 'kamrul.png' %}" class="rounded-circle mb-3 shadow img-fluid" alt="Kamrul Hasan" style="width: 120px; height: 120px; object-fit: cover; border: 5px solid #17a2b8;">
-                        <h5 class="fw-bold">Kamrul Hasan</h5>
-                        <p class="text-muted">Chief Technology Officer</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <style>
-            #team_member {
-                background: linear-gradient(135deg, #f9f9f9, #ffffff);
-            }
-            .team-card:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            }
-        </style>
-    </section>
-    
-
-    <!-- Call to Action -->
-    <div class="text-center py-5 rounded shadow" style="background: linear-gradient(135deg, #6a11cb, #2575fc); color: white;">
-        <h2 class="fw-bold">Join the SkillConnect Community</h2>
-        <p class="lead mt-3">
-            Start your journey today and unlock endless opportunities for collaboration and growth.
-        </p>
-        {% if not user.is_authenticated %}
-        <a href="{% url 'signup' %}" class="btn btn-warning btn-lg mt-3 shadow">Get Started</a>
-        {% endif %}
-    </div>
-</div>
-{% endblock %} {% endcomment %}
